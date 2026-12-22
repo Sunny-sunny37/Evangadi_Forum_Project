@@ -61,7 +61,7 @@ CREATE TABLE `questions` (
 -- -----------------------------------------------------------------------------
 DROP TABLE IF EXISTS `question_vectors`;
 CREATE TABLE `question_vectors` (
-    `vector_id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `vector_id` INT AUTO_INCREMENT PRIMARY KEY,
     `question_id` INT NOT NULL,
     `source_text` TEXT NOT NULL, -- Text used to generate the embedding
     `embedding` JSON NOT NULL,   -- Gemini embedding vector
@@ -180,7 +180,7 @@ CREATE TABLE `documents` (
 
 DROP TABLE IF EXISTS `document_chunks`;
 CREATE TABLE `document_chunks` (
-    `chunk_id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `chunk_id` INT AUTO_INCREMENT PRIMARY KEY,
     `document_id` INT NOT NULL,
     `chunk_index` INT NOT NULL,
     `content` TEXT NOT NULL,
@@ -194,8 +194,8 @@ CREATE TABLE `document_chunks` (
 
 DROP TABLE IF EXISTS `document_chunk_vectors`;
 CREATE TABLE `document_chunk_vectors` (
-    `chunk_vector_id` BIGINT AUTO_INCREMENT PRIMARY KEY,
-    `chunk_id` BIGINT NOT NULL,
+    `chunk_vector_id` INT AUTO_INCREMENT PRIMARY KEY,
+    `chunk_id` INT NOT NULL,
     `source_text` TEXT NOT NULL,
     `embedding` JSON NOT NULL,
     `status` VARCHAR(20) NOT NULL DEFAULT 'ready',
@@ -212,7 +212,7 @@ CREATE TABLE `document_chunk_vectors` (
 -- -----------------------------------------------------------------------------
 DROP TABLE IF EXISTS `admin_audit_log`;
 CREATE TABLE `admin_audit_log` (
-    `log_id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `log_id` INT AUTO_INCREMENT PRIMARY KEY,
     `actor_id` INT NULL,                -- Staff member who performed the action
     `action` VARCHAR(50) NOT NULL,      -- e.g. 'user.role_changed', 'question.deleted'
     `target_type` VARCHAR(20) NOT NULL, -- 'user', 'question', 'answer'
