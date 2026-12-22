@@ -176,6 +176,6 @@ await db.execute(
        ), 0)`
     );
   } catch (err) {
-    console.error('Schema migration check error:', err.message);
+    console.error('Schema migration check error:', err);
   }
 };
