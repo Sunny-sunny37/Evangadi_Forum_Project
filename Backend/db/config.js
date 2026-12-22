@@ -12,20 +12,35 @@ const allowPublicKeyRetrieval =
     : isLocalDbHost && !useSsl;
 
 // Database connection pool
+// export const db = mysql.createPool({
+//   host: dbHost,
+//   port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
+//   user: process.env.DB_USER || "forumAdmin",
+//   password: process.env.DB_PASSWORD || process.env.DB_PASS || "",
+//   database: process.env.DB_NAME || "forum",
+//   allowPublicKeyRetrieval,
+//   ...(useSsl
+//     ? {
+//         ssl: {
+//           rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false",
+//         },
+//       }
+//     : {}),
+// });
 export const db = mysql.createPool({
   host: dbHost,
-  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 3306,
+  port: process.env.DB_PORT ? Number(process.env.DB_PORT) : 4000,
   user: process.env.DB_USER || "forumAdmin",
   password: process.env.DB_PASSWORD || process.env.DB_PASS || "",
-  database: process.env.DB_NAME || "forum",
-  allowPublicKeyRetrieval,
-  ...(useSsl
-    ? {
-        ssl: {
-          rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== "false",
-        },
-      }
-    : {}),
+  database: process.env.DB_NAME || "evangadi_forum",
+
+  ssl: {
+    minVersion: "TLSv1.2",
+    rejectUnauthorized: true,
+  },
+
+  waitForConnections: true,
+  connectionLimit: 10,
 });
 
 const ensureParams = params => {
