@@ -92,9 +92,9 @@ export const runSchemaMigrations = async () => {
    
 await db.execute(
   `CREATE TABLE IF NOT EXISTS answer_comments (
-    comment_id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    answer_id BIGINT NOT NULL,
-    user_id BIGINT NOT NULL,
+    comment_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    answer_id INT NOT NULL,
+    user_id INT NOT NULL,
     content TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -154,7 +154,7 @@ await db.execute(
     // 7. Ensure `admin_audit_log` table exists for traceable staff actions
     await db.execute(
       `CREATE TABLE IF NOT EXISTS admin_audit_log (
-        log_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+        log_id INT AUTO_INCREMENT PRIMARY KEY,
         actor_id INT NULL,
         action VARCHAR(50) NOT NULL,
         target_type VARCHAR(20) NOT NULL,
@@ -163,7 +163,7 @@ await db.execute(
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (actor_id) REFERENCES users(user_id) ON DELETE SET NULL,
         INDEX idx_admin_audit_log_created_at (created_at)
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
     );
 
     // 8. Reconcile users.reputation with accepted answers (+15 each)
